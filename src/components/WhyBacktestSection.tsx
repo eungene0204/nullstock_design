@@ -75,12 +75,12 @@ export function WhyBacktestSection({ onScrollToCatalog }: WhyBacktestSectionProp
   return (
     <section id="why-backtest" className="bg-[#0B0C0F] py-20 md:py-24">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
-        <div className="max-w-2xl">
+        <div className="max-w-3xl">
           <p className="font-mono text-[11px] font-medium tracking-[0.04em] text-[#7B8FF5]">
             WHY BACKTEST
           </p>
           <h2 className="mt-2.5 text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold leading-[1.22] tracking-tight text-[#F2F3F5]">
-            감과 이야기가 아니라, 하락장에서 살아남은 숫자로 결정해야 합니다
+            감으로 투자하지 마세요. 검증된 수천 개의 백테스트 데이터로 시작하세요.
           </h2>
           <p className="mt-3 text-[15px] leading-[1.68] text-[#8A9099]">
             실제 자금이 투입되기 전, 과거 시장의 극단적 구간과 거래 비용을 통과하지 못한 아이디어는 가설에 불과합니다.
