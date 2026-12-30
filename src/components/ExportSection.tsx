@@ -78,23 +78,25 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
   };
 
   return (
-    <section id="export" className="border-t border-white/[0.07] bg-[#0A0C11] py-24 md:py-28">
-      <div className="mx-auto max-w-[1200px] px-6">
+    <section id="export" className="bg-[#0B0C0F] py-20 md:py-24">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="max-w-2xl">
-          <p className="text-[13px] font-medium text-[#60A5FA]">다중 포맷 내보내기 · 편향 통제 인프라</p>
-          <h2 className="mt-2.5 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.2] tracking-tight text-[#F4F5F8]">
+          <p className="font-mono text-[11px] font-medium tracking-[0.04em] text-[#7B8FF5]">
+            EXPORT &amp; BIAS CONTROL
+          </p>
+          <h2 className="mt-2.5 text-[clamp(1.65rem,2.8vw,2.35rem)] font-bold leading-[1.2] tracking-tight text-[#F2F3F5]">
             리서치부터 AI 파이프라인까지, 필요한 포맷으로 바로 내려받으세요
           </h2>
-          <p className="mt-3 text-[15.5px] leading-[1.65] text-[#94A0B4]">
-            현재 선택된 <span className="text-[#E2E8F0] font-medium">{strategy.name}</span> 데이터셋의 실제 출력 구조를 포맷별로 미리 확인하고 샘플 파일을 즉시 내려받을 수 있습니다.
+          <p className="mt-3 text-[15px] leading-[1.65] text-[#8A9099]">
+            현재 선택된 <span className="font-medium text-[#E5E7EB]">{strategy.name}</span> 데이터셋의 실제 출력 구조를 포맷별로 미리 확인하고 샘플 파일을 즉시 내려받을 수 있습니다.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Interactive multi-format preview */}
-          <div className="lg:col-span-7 flex flex-col overflow-hidden rounded-lg border border-white/[0.08] bg-[#0D1016]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5">
-              <div className="flex items-center gap-1" role="tablist" aria-label="내보내기 포맷 선택">
+          <div className="lg:col-span-7 flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+              <div className="flex items-center gap-5" role="tablist" aria-label="내보내기 포맷 선택">
                 {(['CSV', 'JSON', 'Excel', 'Parquet'] as ExportFormat[]).map((fmt) => {
                   const active = format === fmt;
                   return (
@@ -104,13 +106,16 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setFormat(fmt)}
-                      className={`rounded-[4px] px-3 py-1.5 font-mono text-[12.5px] font-medium transition-colors cursor-pointer ${
+                      className={`relative pb-1 font-mono text-[12px] font-medium transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#2563EB] text-white'
-                          : 'text-[#8C99AE] hover:text-[#F4F5F8]'
+                          ? 'text-[#7B8FF5]'
+                          : 'text-[#8A9099] hover:text-[#F2F3F5]'
                       }`}
                     >
                       {fmt}
+                      {active && (
+                        <span className="absolute inset-x-0 -bottom-[4px] h-[1.5px] bg-[#3A4FD1]" aria-hidden="true" />
+                      )}
                     </button>
                   );
                 })}
@@ -120,7 +125,7 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-white/[0.1] px-2.5 text-[12px] text-[#CBD5E1] transition-colors hover:border-white/[0.24] hover:text-white cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-white/[0.12] px-2.5 text-[11.5px] text-[#D1D5DB] transition-colors hover:border-white/[0.26] hover:text-white cursor-pointer"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#34D399]" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? '복사됨' : '복사'}
@@ -128,7 +133,7 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-white px-3 text-[12px] font-semibold text-[#07080B] transition-colors hover:bg-[#E2E8F0] cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-[#3A4FD1] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#4D62DF] cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" />
                   샘플 다운로드
@@ -136,39 +141,39 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
               </div>
             </div>
 
-            <div className="border-b border-white/[0.06] bg-[#080A0E] px-5 py-3 text-[12.5px] text-[#94A0B4]">
-              <span className="font-medium text-[#E2E8F0]">{meta.subtitle}</span>
-              <span className="mx-2 text-[#475569]" aria-hidden="true">·</span>
+            <div className="py-2.5 text-[12px] text-[#8A9099]">
+              <span className="font-medium text-[#E5E7EB]">{meta.subtitle}</span>
+              <span className="mx-2 text-[#4B525C]" aria-hidden="true">·</span>
               <span>추천 활용: {meta.useCase}</span>
             </div>
 
-            <pre className="flex-1 overflow-x-auto bg-[#07080B] p-5 font-mono text-[12.5px] leading-[1.7] text-[#CBD5E1]">
+            <pre className="flex-1 overflow-x-auto bg-[#08090B]/70 py-5 pr-4 font-mono text-[12px] leading-[1.7] text-[#D1D5DB]">
               <code>{snippet}</code>
             </pre>
           </div>
 
-          {/* Right column: layered architecture visual + bias-control spec */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div className="relative overflow-hidden rounded-lg border border-white/[0.08] bg-[#07080B] aspect-[16/9]">
+          {/* Right column: visual + open bias-control list */}
+          <div className="lg:col-span-5 flex flex-col gap-6 lg:pl-4">
+            <div className="relative overflow-hidden rounded-[4px] bg-[#08090B] aspect-[16/9]">
               <img
                 src="/src/assets/images/dataset_layer_architecture_1798610040365.jpg"
                 alt="NullStock 편향 통제 데이터셋 레이어 구조"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover grayscale contrast-110 opacity-85"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07080B]/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08090B]/90 via-transparent to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-mono text-[11.5px] text-[#CBD5E1] tabular-nums">
+                <p className="font-mono text-[11px] text-[#D1D5DB] tabular-nums">
                   Point-in-Time · 2010–2025 KRX 정합성 검증 엔진
                 </p>
               </div>
             </div>
 
-            <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+            <div className="space-y-1">
               {BIAS_CONTROLS.map((item) => (
                 <div key={item.title} className="py-3.5">
-                  <h3 className="text-[14px] font-semibold text-[#F4F5F8]">{item.title}</h3>
-                  <p className="mt-1 text-[13px] leading-[1.58] text-[#8C99AE]">{item.desc}</p>
+                  <h3 className="text-[13.5px] font-semibold text-[#F2F3F5]">{item.title}</h3>
+                  <p className="mt-1 text-[12.5px] leading-[1.58] text-[#8A9099]">{item.desc}</p>
                 </div>
               ))}
             </div>

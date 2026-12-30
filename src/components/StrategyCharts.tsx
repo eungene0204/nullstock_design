@@ -50,12 +50,12 @@ export function BenchmarkChart({
     <div className="w-full">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-4 text-[12.5px]">
         <div className="flex flex-wrap items-center gap-5">
-          <div className="flex items-center gap-2 text-[#E2E8F0]">
-            <span className="inline-block h-[2px] w-4 bg-[#3B82F6]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#E5E7EB]">
+            <span className="inline-block h-[2px] w-4 bg-[#3A4FD1]" aria-hidden="true" />
             <span className="truncate max-w-[260px]">{strategyName}</span>
           </div>
-          <div className="flex items-center gap-2 text-[#8C99AE]">
-            <span className="inline-block h-[2px] w-4 border-t border-dashed border-[#64748B]" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-[#8A9099]">
+            <span className="inline-block h-[2px] w-4 border-t border-dashed border-[#686E78]" aria-hidden="true" />
             <span>{benchmarkName}</span>
           </div>
         </div>
@@ -84,8 +84,8 @@ export function BenchmarkChart({
         >
           <defs>
             <linearGradient id="stratAreaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#3A4FD1" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#3A4FD1" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -129,11 +129,11 @@ export function BenchmarkChart({
           <path
             d={benchPath}
             fill="none"
-            stroke="#64748B"
-            strokeWidth="1.5"
+            stroke="#686E78"
+            strokeWidth="1.4"
             strokeDasharray="4 4"
           />
-          <path d={stratPath} fill="none" stroke="#3B82F6" strokeWidth="2.2" />
+          <path d={stratPath} fill="none" stroke="#5B70E6" strokeWidth="2" />
 
           <line
             x1={xPos(activeIdx)}
@@ -147,17 +147,17 @@ export function BenchmarkChart({
           <circle
             cx={xPos(activeIdx)}
             cy={yPos(activePoint.benchmark)}
-            r="3.2"
-            fill="#64748B"
-            stroke="#0D1016"
+            r="3"
+            fill="#686E78"
+            stroke="#0E1013"
             strokeWidth="1.5"
           />
           <circle
             cx={xPos(activeIdx)}
             cy={yPos(activePoint.strategy)}
-            r="4.2"
-            fill="#3B82F6"
-            stroke="#0D1016"
+            r="4"
+            fill="#5B70E6"
+            stroke="#0E1013"
             strokeWidth="2"
           />
 
@@ -214,8 +214,8 @@ export function DrawdownChart({ data }: DrawdownChartProps) {
     >
       <defs>
         <linearGradient id="ddFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#F43F5E" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="#F43F5E" stopOpacity="0.28" />
+          <stop offset="0%" stopColor="#E05252" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#E05252" stopOpacity="0.28" />
         </linearGradient>
       </defs>
 
@@ -235,7 +235,7 @@ export function DrawdownChart({ data }: DrawdownChartProps) {
               x={padLeft - 8}
               y={y + 4}
               textAnchor="end"
-              className="fill-[#64748B] font-mono text-[10.5px] tabular-nums"
+              className="fill-[#686E78] font-mono text-[10.5px] tabular-nums"
             >
               {tick}%
             </text>
@@ -244,7 +244,7 @@ export function DrawdownChart({ data }: DrawdownChartProps) {
       })}
 
       <path d={fillPath} fill="url(#ddFill)" />
-      <path d={linePath} fill="none" stroke="#F43F5E" strokeWidth="1.5" />
+      <path d={linePath} fill="none" stroke="#E05252" strokeWidth="1.4" />
 
       {[0, 24, 48, data.length - 1].map((idx) => (
         <text
@@ -268,14 +268,14 @@ interface MonthlyHeatmapProps {
 const MONTH_LABELS = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
 
 function cellTone(val: number | null): string {
-  if (val === null) return 'bg-white/[0.02] text-[#64748B]';
-  if (val >= 5) return 'bg-[#10B981]/28 text-[#A7F3D0]';
-  if (val >= 2) return 'bg-[#10B981]/16 text-[#D1FAE5]';
-  if (val > 0) return 'bg-[#10B981]/8 text-[#CBD5E1]';
-  if (val === 0) return 'bg-white/[0.03] text-[#94A0B4]';
-  if (val > -2.5) return 'bg-[#F43F5E]/10 text-[#FECDD3]';
-  if (val > -5) return 'bg-[#F43F5E]/20 text-[#FECDD3]';
-  return 'bg-[#F43F5E]/32 text-white';
+  if (val === null) return 'bg-white/[0.02] text-[#686E78]';
+  if (val >= 5) return 'bg-[#22C55E]/25 text-[#A7F3D0]';
+  if (val >= 2) return 'bg-[#22C55E]/14 text-[#D1FAE5]';
+  if (val > 0) return 'bg-[#22C55E]/7 text-[#D1D5DB]';
+  if (val === 0) return 'bg-white/[0.03] text-[#8A9099]';
+  if (val > -2.5) return 'bg-[#E05252]/12 text-[#FECACA]';
+  if (val > -5) return 'bg-[#E05252]/24 text-[#FECACA]';
+  return 'bg-[#E05252]/38 text-white';
 }
 
 export function MonthlyHeatmap({ rows }: MonthlyHeatmapProps) {
@@ -332,35 +332,35 @@ export function WalkForwardBars({ folds }: WalkForwardBarsProps) {
       {folds.map((fold) => (
         <div key={fold.period} className="space-y-1.5">
           <div className="flex items-center justify-between text-[12px]">
-            <span className="font-mono text-[#CBD5E1] tabular-nums">{fold.period}</span>
-            <span className="font-mono text-[11.5px] text-[#8C99AE] tabular-nums">
+            <span className="font-mono text-[#D1D5DB] tabular-nums">{fold.period}</span>
+            <span className="font-mono text-[11.5px] text-[#8A9099] tabular-nums">
               IS {fold.inSampleSharpe.toFixed(2)} · OOS{' '}
-              <span className="text-[#60A5FA] font-medium">{fold.outSampleSharpe.toFixed(2)}</span>
+              <span className="text-[#7B8FF5] font-medium">{fold.outSampleSharpe.toFixed(2)}</span>
             </span>
           </div>
           <div className="space-y-1">
             <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-white/[0.06]">
               <div
-                className="h-full bg-[#475569]"
+                className="h-full bg-[#4B525C]"
                 style={{ width: `${Math.min(100, (fold.inSampleSharpe / maxSharpe) * 100)}%` }}
               />
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-white/[0.06]">
               <div
-                className="h-full bg-[#3B82F6]"
+                className="h-full bg-[#9BA9F8]"
                 style={{ width: `${Math.min(100, (fold.outSampleSharpe / maxSharpe) * 100)}%` }}
               />
             </div>
           </div>
         </div>
       ))}
-      <div className="flex items-center gap-5 pt-1 text-[11.5px] text-[#8C99AE]">
+      <div className="flex items-center gap-5 pt-1 text-[11.5px] text-[#8A9099]">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-[1px] bg-[#475569]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-[1px] bg-[#4B525C]" aria-hidden="true" />
           In-Sample 샤프
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-[1px] bg-[#3B82F6]" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-[1px] bg-[#9BA9F8]" aria-hidden="true" />
           Out-of-Sample 검증 샤프
         </span>
       </div>

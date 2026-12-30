@@ -119,11 +119,13 @@ export function RequestStrategyModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="animate-modal-enter w-full max-w-[560px] rounded-lg border border-white/[0.12] bg-[#0D1016] text-[#F4F5F8] shadow-2xl">
-        <div className="flex items-start justify-between border-b border-white/[0.08] px-6 py-5">
+      <div className="animate-modal-enter w-full max-w-[560px] rounded-[5px] border border-white/[0.12] bg-[#0E1013] text-[#F2F3F5] shadow-2xl">
+        <div className="flex items-start justify-between border-b border-white/[0.08] bg-[#0B0C0F] px-6 py-4">
           <div>
-            <p className="text-[12px] font-medium text-[#60A5FA]">자동 요청 파이프라인</p>
-            <h2 id="request-modal-title" className="mt-1 text-[19px] font-bold tracking-tight">
+            <p className="font-mono text-[11px] font-medium tracking-[0.04em] text-[#7B8FF5]">
+              AUTO REQUEST PIPELINE
+            </p>
+            <h2 id="request-modal-title" className="mt-1 text-[18px] font-bold tracking-tight">
               신규 백테스트 전략 요청
             </h2>
           </div>
@@ -150,16 +152,16 @@ export function RequestStrategyModal({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="예: 코스피200 중 저EV/EBITDA와 3개월 외국인 순매수 상위 15종목 조합"
-                  className="mt-2 w-full rounded-md border border-white/[0.12] bg-[#07080B] px-3.5 py-2.5 text-[14px] text-[#F4F5F8] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
+                  className="mt-2 w-full rounded-[4px] border border-white/[0.1] bg-[#08090B] px-3.5 py-2.5 text-[13.5px] text-[#F2F3F5] placeholder:text-[#686E78] focus:border-[#3A4FD1]/60 focus:outline-none"
                 />
-                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[#7E8CA1]">
+                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[#7E848E]">
                   <span>빠른 입력:</span>
                   {EXAMPLE_PROMPTS.map((sample, idx) => (
                     <button
                       key={sample}
                       type="button"
                       onClick={() => setTitle(sample)}
-                      className="text-[#94A0B4] underline underline-offset-4 transition-colors hover:text-[#60A5FA] cursor-pointer"
+                      className="text-[#A1A6AF] underline underline-offset-4 transition-colors hover:text-[#7B8FF5] cursor-pointer"
                     >
                       예시 {idx + 1}{idx === 2 ? ' (중복 감지)' : ''}
                     </button>
@@ -176,7 +178,7 @@ export function RequestStrategyModal({
                     id="req-market"
                     value={market}
                     onChange={(e) => setMarket(e.target.value as 'KOSPI' | 'KOSDAQ' | 'KOSPI+KOSDAQ')}
-                    className="mt-2 h-10 w-full rounded-md border border-white/[0.12] bg-[#07080B] px-3 text-[13.5px] text-[#F4F5F8] focus:border-[#3B82F6] focus:outline-none"
+                    className="mt-2 h-10 w-full rounded-[4px] border border-white/[0.1] bg-[#08090B] pl-3 pr-9 text-[13px] text-[#F2F3F5] focus:border-[#3A4FD1]/60 focus:outline-none cursor-pointer"
                   >
                     <option value="KOSPI">KOSPI</option>
                     <option value="KOSDAQ">KOSDAQ</option>
@@ -185,14 +187,14 @@ export function RequestStrategyModal({
                 </div>
 
                 <div>
-                  <label htmlFor="req-rebalance" className="block text-[13px] font-medium text-[#CBD5E1]">
+                  <label htmlFor="req-rebalance" className="block text-[13px] font-medium text-[#D1D5DB]">
                     리밸런싱 주기
                   </label>
                   <select
                     id="req-rebalance"
                     value={rebalance}
                     onChange={(e) => setRebalance(e.target.value)}
-                    className="mt-2 h-10 w-full rounded-md border border-white/[0.12] bg-[#07080B] px-3 text-[13.5px] text-[#F4F5F8] focus:border-[#3B82F6] focus:outline-none"
+                    className="mt-2 h-10 w-full rounded-[4px] border border-white/[0.1] bg-[#08090B] pl-3 pr-9 text-[13px] text-[#F2F3F5] focus:border-[#3A4FD1]/60 focus:outline-none cursor-pointer"
                   >
                     <option value="월간 리밸런싱">월간 리밸런싱</option>
                     <option value="분기 리밸런싱">분기 리밸런싱</option>
@@ -203,7 +205,7 @@ export function RequestStrategyModal({
               </div>
 
               <div>
-                <label htmlFor="req-email" className="block text-[13px] font-medium text-[#CBD5E1]">
+                <label htmlFor="req-email" className="block text-[13px] font-medium text-[#D1D5DB]">
                   완료 알림 이메일
                 </label>
                 <input
@@ -212,15 +214,15 @@ export function RequestStrategyModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="mt-2 h-10 w-full rounded-md border border-white/[0.12] bg-[#07080B] px-3.5 text-[14px] text-[#F4F5F8] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
+                  className="mt-2 h-10 w-full rounded-[4px] border border-white/[0.1] bg-[#08090B] px-3.5 text-[13.5px] text-[#F2F3F5] placeholder:text-[#686E78] focus:border-[#3A4FD1]/60 focus:outline-none"
                 />
-                <p className="mt-1.5 text-[12px] text-[#7E8CA1]">
-                  연산 완료 및 공용 카탈로그 등록 시 1회 완료 알림만 발송합니다.
+                <p className="mt-1.5 text-[12px] text-[#7E848E]">
+                  연산 완료 및 공개 데이터셋 등록 시 1회 완료 알림만 발송합니다.
                 </p>
               </div>
 
               {error && (
-                <p role="alert" className="text-[13px] font-medium text-[#FB7185]">
+                <p role="alert" className="text-[13px] font-medium text-[#E05252]">
                   {error}
                 </p>
               )}
@@ -229,13 +231,13 @@ export function RequestStrategyModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-md border border-white/[0.12] px-4 py-2 text-[13.5px] font-medium text-[#CBD5E1] transition-colors hover:text-white cursor-pointer"
+                  className="rounded-[4px] border border-white/[0.12] bg-[#121418] px-4 py-2 text-[13px] font-medium text-[#D1D5DB] transition-colors hover:text-white cursor-pointer"
                 >
                   취소
                 </button>
                 <button
                   type="submit"
-                  className="rounded-md bg-[#2563EB] px-5 py-2 text-[13.5px] font-medium text-white transition-colors hover:bg-[#3B82F6] cursor-pointer"
+                  className="rounded-[4px] bg-[#3A4FD1] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#4D62DF] cursor-pointer"
                 >
                   검증 및 요청 접수
                 </button>
@@ -251,7 +253,7 @@ export function RequestStrategyModal({
               <div className="space-y-3.5 text-[13.5px]">
                 {[
                   '전략 파라미터 및 거래 비용 규칙 검증',
-                  '기존 3,420+ 공용 카탈로그 중복 여부 대조',
+                  '기존 3,420+ 백테스트 결과 데이터 중복 여부 대조',
                   '백그라운드 연산 큐 등록 및 이메일 예약',
                 ].map((label, idx) => {
                   const stepNum = idx + 1;
@@ -262,7 +264,7 @@ export function RequestStrategyModal({
                       {done ? (
                         <Check className="h-4 w-4 text-[#34D399]" />
                       ) : active ? (
-                        <Loader2 className="h-4 w-4 animate-spin text-[#60A5FA]" />
+                        <Loader2 className="h-4 w-4 animate-spin text-[#7B8FF5]" />
                       ) : (
                         <span className="h-4 w-4 rounded-full border border-white/[0.15]" />
                       )}
@@ -281,14 +283,14 @@ export function RequestStrategyModal({
               <div>
                 <p className="text-[13px] font-medium text-[#34D399]">중복 전략 발견 · 대기 시간 없음</p>
                 <h3 className="mt-1.5 text-[18px] font-bold text-[#F4F5F8]">
-                  이미 카탈로그에 동일한 검증 결과가 존재합니다
+                  이미 동일한 백테스트 결과가 등록되어 있습니다
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.6] text-[#94A0B4]">
                   불필요하게 다시 연산할 필요 없이 바로 데이터를 확인하고 CSV·JSON·Excel·Parquet 포맷으로 내려받을 수 있습니다.
                 </p>
               </div>
 
-              <div className="rounded-md border border-white/[0.08] bg-[#07080B] p-4">
+              <div className="rounded-[4px] border border-white/[0.08] bg-[#08090B] p-4">
                 <div className="font-mono text-[12px] text-[#7E8CA1]">
                   {matchedStrategy.code} · {matchedStrategy.market} · {matchedStrategy.rebalance}
                 </div>
@@ -316,7 +318,7 @@ export function RequestStrategyModal({
                     onSelectExisting(matchedStrategy);
                     onClose();
                   }}
-                  className="rounded-md bg-[#2563EB] px-5 py-2 text-[13.5px] font-medium text-white hover:bg-[#3B82F6] cursor-pointer"
+                  className="rounded-[4px] bg-[#3A4FD1] px-5 py-2 text-[13px] font-semibold text-white hover:bg-[#4D62DF] cursor-pointer"
                 >
                   기존 결과 즉시 열기
                 </button>
@@ -332,7 +334,7 @@ export function RequestStrategyModal({
                   신규 전략 요청이 자동 파이프라인에 등록되었습니다
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.65] text-[#94A0B4]">
-                  예상 소요 시간은 약 4분 20초입니다. 연산이 완료되면 공용 카탈로그에 자동 공개되며 <span className="text-[#F4F5F8] font-medium">{email}</span> 주소로 결과 링크와 데이터 다운로드 안내를 발송합니다.
+                  예상 소요 시간은 약 4분 20초입니다. 연산이 완료되면 공개 데이터셋에 자동 등록되며 <span className="text-[#F4F5F8] font-medium">{email}</span> 주소로 결과 링크와 데이터 다운로드 안내를 발송합니다.
                 </p>
               </div>
 
@@ -345,7 +347,7 @@ export function RequestStrategyModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-md bg-[#2563EB] px-5 py-2 text-[13.5px] font-medium text-white hover:bg-[#3B82F6] cursor-pointer"
+                  className="rounded-[4px] bg-[#3A4FD1] px-5 py-2 text-[13px] font-semibold text-white hover:bg-[#4D62DF] cursor-pointer"
                 >
                   확인
                 </button>

@@ -12,7 +12,7 @@ export function MiniSparkline({
   data,
   width = 104,
   height = 30,
-  color = '#3B82F6',
+  color = '#3A4FD1',
 }: MiniSparklineProps) {
   const pad = 2;
   const values = data.map((d) => d.strategy);
@@ -41,7 +41,7 @@ export function MiniSparkline({
   );
 }
 
-const COMPARE_COLORS = ['#3B82F6', '#10B981', '#F59E0B'];
+const COMPARE_COLORS = ['#5B70E6', '#34D399', '#D99B52'];
 
 interface CompareEquityChartProps {
   strategies: QuantStrategy[];
@@ -150,7 +150,7 @@ export function CompareEquityChart({ strategies }: CompareEquityChartProps) {
                 cy={yPos(s.equityCurve[activeIdx].strategy)}
                 r="3.8"
                 fill={color}
-                stroke="#0D1016"
+                stroke="#0E1013"
                 strokeWidth="1.5"
               />
             </g>

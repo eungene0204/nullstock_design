@@ -1,6 +1,6 @@
 {
   "name": "NullStock 2.0",
-  "description": "KOSPI·KOSDAQ 정량 백테스트 결과 데이터 인프라 플랫폼. 사전 연산된 편향 통제 전략 카탈로그를 즉시 탐색하고 CSV, JSON, Excel, Parquet 포맷으로 내보내세요.",
+  "description": "KOSPI·KOSDAQ 정량 백테스트 결과 데이터 인프라 플랫폼. 미리 검증된 편향 통제 백테스트 결과 데이터를 즉시 탐색하고 CSV, JSON, Excel, Parquet 포맷으로 내려받으세요.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
