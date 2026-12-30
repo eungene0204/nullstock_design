@@ -13,6 +13,7 @@ interface CatalogSectionProps {
   onSearchChange: (q: string) => void;
   selectedId: string;
   onSelectStrategy: (strategy: QuantStrategy) => void;
+  onOpenFullCatalog: () => void;
 }
 
 export function CatalogSection({
@@ -23,6 +24,7 @@ export function CatalogSection({
   onSearchChange,
   selectedId,
   onSelectStrategy,
+  onOpenFullCatalog,
 }: CatalogSectionProps) {
   return (
     <section id="catalog" className="border-t border-white/[0.07] py-24 md:py-28">
@@ -37,8 +39,18 @@ export function CatalogSection({
               KOSPI·KOSDAQ 대표 팩터 조합을 사전 연산해 두었습니다. 아래 항목을 선택하면 바로 하단 결과 뷰어에서 쉬운 요약과 전문 통계 지표를 확인할 수 있습니다.
             </p>
           </div>
-          <div className="text-[13px] text-[#7E8CA1] tabular-nums whitespace-nowrap">
-            전체 카탈로그 3,420건 중 대표 6건 미리보기
+          <div className="flex flex-col items-start gap-2 md:items-end">
+            <button
+              type="button"
+              onClick={onOpenFullCatalog}
+              className="inline-flex items-center gap-1 text-[13.5px] font-medium text-[#60A5FA] whitespace-nowrap transition-colors hover:text-[#93C5FD] cursor-pointer"
+            >
+              전체 카탈로그 페이지 열기
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <span className="text-[12.5px] text-[#7E8CA1] tabular-nums whitespace-nowrap">
+              전체 3,420건 중 대표 6건 미리보기
+            </span>
           </div>
         </div>
 

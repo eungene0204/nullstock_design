@@ -524,10 +524,358 @@ export const STRATEGIES: QuantStrategy[] = [
       { id: 'T-6603', date: '2025-10-02', ticker: '086520', name: '에코프로', side: '매도', price: 82100, weight: '10.0%', returnPct: 11.2, note: '변동성 상단 비중 축소' },
     ],
   },
+  {
+    id: 'kp-lowvol-defense',
+    code: 'NS-KR-0821',
+    name: '코스피200 저변동성 방어 포트폴리오',
+    englishName: 'KOSPI 200 Minimum Volatility Defensive',
+    market: 'KOSPI',
+    benchmarkName: 'KOSPI 지수',
+    category: '퀄리티',
+    rebalance: '분기 리밸런싱',
+    universeSize: 200,
+    periodLabel: '2010–2025 (15년)',
+    updatedAt: '2025-12-23',
+    cagr: 12.4,
+    benchmarkCagr: 5.8,
+    sharpe: 1.12,
+    sortino: 1.58,
+    calmar: 0.96,
+    mdd: -12.9,
+    benchmarkMdd: -35.6,
+    volatility: 10.6,
+    winRate: 65.2,
+    alpha: 7.4,
+    beta: 0.51,
+    profitFactor: 1.79,
+    turnoverAnnual: 78,
+    finalValue10M: 57620000,
+    benchmarkFinalValue10M: 23310000,
+    downloads: 1264,
+    tags: ['저변동성', '하방방어', '대형주'],
+    easySummary: {
+      headline: '최근 1년 주가 출렁임이 가장 적었던 코스피200 우량주 25종목으로 변동성을 낮춥니다.',
+      description:
+        '과거 252거래일 일간 변동성이 하위 20%에 속하면서 영업현금흐름이 안정적인 대형주를 선별합니다. 급격한 지수 하락기에도 손실 폭을 크게 줄여 복리 훼손을 방지하는 전략입니다.',
+      strengths: [
+        '최대 낙폭 -12.9%로 전체 카탈로그 최저 수준의 하락 위험',
+        '연 변동성 10.6%로 코스피 지수 대비 약 40% 낮은 체감 흔들림',
+      ],
+      cautions: [
+        '강세장 초반 대형 성장주·반도체 랠리에서는 수익률이 지수를 밑돌 수 있음',
+      ],
+      bestFor: '연금저축·퇴직연금 등 원금 변동성을 낮게 유지하고 싶은 보수적 장기 운용',
+    },
+    equityCurve: buildCurve(12.4, 5.8, 0.54, 7),
+    monthlyHeatmap: buildHeatmap(7, 0.98, 2.5),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.14, outSampleSharpe: 1.07 },
+      { period: '2018–2019', inSampleSharpe: 1.11, outSampleSharpe: 1.06 },
+      { period: '2020–2021', inSampleSharpe: 1.19, outSampleSharpe: 1.09 },
+      { period: '2022–2023', inSampleSharpe: 1.22, outSampleSharpe: 1.18 },
+      { period: '2024–2025', inSampleSharpe: 1.15, outSampleSharpe: 1.12 },
+    ],
+    monteCarlo: { p5: 6.4, p25: 9.8, p50: 12.3, p75: 15.1, p95: 18.2, probLoss: 1.4 },
+    trades: [
+      { id: 'T-3101', date: '2025-11-28', ticker: '017670', name: 'SK텔레콤', side: '매수', price: 56200, weight: '4.0%', returnPct: null, note: '252일 변동성 하위 5%' },
+      { id: 'T-3102', date: '2025-11-28', ticker: '032830', name: '삼성생명', side: '매도', price: 98400, weight: '4.0%', returnPct: 10.3, note: '변동성 상한 초과 교체' },
+      { id: 'T-3103', date: '2025-08-29', ticker: '003490', name: '대한항공', side: '매도', price: 24150, weight: '4.0%', returnPct: 6.8, note: '정기 리밸런싱 조정' },
+    ],
+  },
+  {
+    id: 'kd-fscore-turnaround',
+    code: 'NS-KD-0915',
+    name: '코스닥 소형주 F-Score 턴어라운드',
+    englishName: 'KOSDAQ Small-Cap Piotroski F-Score',
+    market: 'KOSDAQ',
+    benchmarkName: 'KOSDAQ 지수',
+    category: '밸류',
+    rebalance: '반기 리밸런싱',
+    universeSize: 680,
+    periodLabel: '2011–2025 (14년)',
+    updatedAt: '2025-12-22',
+    cagr: 21.3,
+    benchmarkCagr: 4.3,
+    sharpe: 1.28,
+    sortino: 1.84,
+    calmar: 0.91,
+    mdd: -23.4,
+    benchmarkMdd: -42.8,
+    volatility: 17.8,
+    winRate: 60.4,
+    alpha: 15.1,
+    beta: 0.76,
+    profitFactor: 2.04,
+    turnoverAnnual: 112,
+    finalValue10M: 149200000,
+    benchmarkFinalValue10M: 18040000,
+    downloads: 918,
+    tags: ['F-Score', '소형주', '재무개선'],
+    easySummary: {
+      headline: '주가는 저평가 구간에 머물러 있지만 재무 체력이 9개 기준 중 7개 이상 개선된 코스닥 기업에 투자합니다.',
+      description:
+        '피오트로스키 F-Score 7점 이상이면서 PBR 1.2 이하인 코스닥 중소형주 20종목을 반기마다 편입합니다. 자본잠식·연속 적자·감사의견 비적정 이력 종목은 사전 필터링됩니다.',
+      strengths: [
+        '단순 저PBR 소형주의 부실 리스크를 F-Score 조건으로 크게 완화',
+        '14년 장기 성과에서 코스닥 지수 대비 연 +17.0%p 초과 수익 기록',
+      ],
+      cautions: [
+        '소형주 유동성 제약으로 일평균 거래대금 5억 원 이상 기준 유지 권장',
+      ],
+      bestFor: '저평가 턴어라운드 종목을 체계적으로 발굴하려는 가치·퀀트 리서처',
+    },
+    equityCurve: buildCurve(21.3, 4.3, 1.12, 8),
+    monthlyHeatmap: buildHeatmap(8, 1.68, 4.9),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.36, outSampleSharpe: 1.22 },
+      { period: '2018–2019', inSampleSharpe: 1.19, outSampleSharpe: 1.07 },
+      { period: '2020–2021', inSampleSharpe: 1.49, outSampleSharpe: 1.38 },
+      { period: '2022–2023', inSampleSharpe: 1.25, outSampleSharpe: 1.18 },
+      { period: '2024–2025', inSampleSharpe: 1.34, outSampleSharpe: 1.28 },
+    ],
+    monteCarlo: { p5: 8.6, p25: 15.2, p50: 21.0, p75: 27.1, p95: 33.8, probLoss: 4.5 },
+    trades: [
+      { id: 'T-2801', date: '2025-09-30', ticker: '067160', name: 'SOOP', side: '매도', price: 112400, weight: '5.0%', returnPct: 19.6, note: 'PBR 1.2 상단 이탈' },
+      { id: 'T-2802', date: '2025-09-30', ticker: '089030', name: '테크윙', side: '매수', price: 38200, weight: '5.0%', returnPct: null, note: 'F-Score 8점 개선' },
+      { id: 'T-2803', date: '2025-03-31', ticker: '036930', name: '주성엔지니어링', side: '매도', price: 31800, weight: '5.0%', returnPct: -4.1, note: '영업현금흐름 감소 교체' },
+    ],
+  },
+  {
+    id: 'mx-flow-momentum',
+    code: 'NS-MX-1042',
+    name: '외국인·기관 연속 순매수 + 추세 결합',
+    englishName: 'KRX Foreign & Institutional Flow Trend',
+    market: 'KOSPI+KOSDAQ',
+    benchmarkName: 'KOSPI 지수',
+    category: '모멘텀',
+    rebalance: '월간 리밸런싱',
+    universeSize: 500,
+    periodLabel: '2015–2025 (10년)',
+    updatedAt: '2025-12-28',
+    cagr: 20.5,
+    benchmarkCagr: 5.4,
+    sharpe: 1.33,
+    sortino: 1.95,
+    calmar: 1.07,
+    mdd: -19.1,
+    benchmarkMdd: -35.6,
+    volatility: 15.8,
+    winRate: 61.9,
+    alpha: 14.2,
+    beta: 0.79,
+    profitFactor: 2.09,
+    turnoverAnnual: 318,
+    finalValue10M: 64590000,
+    benchmarkFinalValue10M: 16920000,
+    downloads: 2158,
+    tags: ['수급팩터', '외국인순매수', '기관수급'],
+    easySummary: {
+      headline: '외국인과 기관이 시가총액 대비 꾸준히 사들이며 20일·60일 이동평균선이 정배열인 종목을 담습니다.',
+      description:
+        '한국 시장 특유의 수급 비대칭성을 반영해 최근 20거래일 외국인·기관 합산 순매수 강도 상위 50종목 중 추세가 살아 있는 15종목에 투자합니다.',
+      strengths: [
+        '한국 증시에 특화된 수급 데이터 기반 모델로 해외 교과서 전략과 차별화',
+        '10년 백테스트에서 샤프 지수 1.33, 칼마 비율 1.07 달성',
+      ],
+      cautions: [
+        '월간 교체로 회전율이 높은 편이며 프로그램 매매 급변 시 슬리피지가 확대될 수 있음',
+      ],
+      bestFor: 'KRX 수급 데이터를 활용하는 퀀트 트레이더 및 AI 피처 엔지니어링 파이프라인',
+    },
+    equityCurve: buildCurve(20.5, 5.4, 0.96, 9),
+    monthlyHeatmap: buildHeatmap(9, 1.62, 4.4),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.38, outSampleSharpe: 1.27 },
+      { period: '2018–2019', inSampleSharpe: 1.22, outSampleSharpe: 1.14 },
+      { period: '2020–2021', inSampleSharpe: 1.51, outSampleSharpe: 1.42 },
+      { period: '2022–2023', inSampleSharpe: 1.29, outSampleSharpe: 1.22 },
+      { period: '2024–2025', inSampleSharpe: 1.41, outSampleSharpe: 1.33 },
+    ],
+    monteCarlo: { p5: 9.2, p25: 14.9, p50: 20.1, p75: 25.8, p95: 32.1, probLoss: 3.4 },
+    trades: [
+      { id: 'T-9401', date: '2025-12-01', ticker: '000660', name: 'SK하이닉스', side: '매수', price: 192500, weight: '6.7%', returnPct: null, note: '외국인 14거래일 연속 순매수' },
+      { id: 'T-9402', date: '2025-12-01', ticker: '005930', name: '삼성전자', side: '매도', price: 56400, weight: '6.7%', returnPct: -2.8, note: '수급 강도 순위 하락' },
+      { id: 'T-9403', date: '2025-11-03', ticker: '267260', name: 'HD현대일렉트릭', side: '매도', price: 342000, weight: '6.7%', returnPct: 28.4, note: '목표 수익 리밸런싱' },
+    ],
+  },
+  {
+    id: 'kp-ev-ebitda-deep',
+    code: 'NS-KR-1108',
+    name: '코스피 EV/EBITDA 딥밸류 역발상',
+    englishName: 'KOSPI Deep Value EV/EBITDA Contrarian',
+    market: 'KOSPI',
+    benchmarkName: 'KOSPI 지수',
+    category: '밸류',
+    rebalance: '반기 리밸런싱',
+    universeSize: 350,
+    periodLabel: '2010–2025 (15년)',
+    updatedAt: '2025-12-20',
+    cagr: 16.8,
+    benchmarkCagr: 5.8,
+    sharpe: 1.09,
+    sortino: 1.54,
+    calmar: 0.78,
+    mdd: -21.5,
+    benchmarkMdd: -35.6,
+    volatility: 15.9,
+    winRate: 59.6,
+    alpha: 9.8,
+    beta: 0.81,
+    profitFactor: 1.84,
+    turnoverAnnual: 72,
+    finalValue10M: 102800000,
+    benchmarkFinalValue10M: 23310000,
+    downloads: 745,
+    tags: ['EV/EBITDA', '딥밸류', '저회전'],
+    easySummary: {
+      headline: '현금 창출 능력(EBITDA) 대비 기업가치가 지나치게 낮게 거래되는 코스피 기업을 선별합니다.',
+      description:
+        '부채를 고려한 기업가치 지표인 EV/EBITDA가 업종 평균 및 시장 하위 15%인 25종목에 분산 투자합니다. 경기 민감주 비중이 높아 회복 사이클에서 강한 반등 탄력을 보입니다.',
+      strengths: [
+        '부채가 많은 기업과 현금이 많은 기업을 공정하게 비교하는 정밀 가치 지표',
+        '연 2회 리밸런싱으로 거래 비용과 세금 부담을 최소화',
+      ],
+      cautions: [
+        '업황 둔화 구간에서는 밸류 트랩으로 회복이 지연될 수 있음',
+      ],
+      bestFor: '산업 사이클 저점에서 저평가 기업을 포착하는 중장기 가치 리서치',
+    },
+    equityCurve: buildCurve(16.8, 5.8, 0.94, 10),
+    monthlyHeatmap: buildHeatmap(10, 1.32, 4.1),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.12, outSampleSharpe: 1.02 },
+      { period: '2018–2019', inSampleSharpe: 0.98, outSampleSharpe: 0.89 },
+      { period: '2020–2021', inSampleSharpe: 1.31, outSampleSharpe: 1.24 },
+      { period: '2022–2023', inSampleSharpe: 1.08, outSampleSharpe: 1.03 },
+      { period: '2024–2025', inSampleSharpe: 1.14, outSampleSharpe: 1.09 },
+    ],
+    monteCarlo: { p5: 6.1, p25: 11.7, p50: 16.5, p75: 21.6, p95: 27.4, probLoss: 5.4 },
+    trades: [
+      { id: 'T-5101', date: '2025-09-30', ticker: '005490', name: 'POSCO홀딩스', side: '매수', price: 336000, weight: '4.0%', returnPct: null, note: 'EV/EBITDA 4.1배 저평가' },
+      { id: 'T-5102', date: '2025-09-30', ticker: '011170', name: '롯데케미칼', side: '매도', price: 78500, weight: '4.0%', returnPct: -9.3, note: '이익 전망치 하향 이탈' },
+    ],
+  },
+  {
+    id: 'mx-allweather-rotation',
+    code: 'NS-MX-1230',
+    name: '한국형 올웨더 팩터 로테이션',
+    englishName: 'KRX Regime-Adaptive Factor Rotation',
+    market: 'KOSPI+KOSDAQ',
+    benchmarkName: 'KOSPI 지수',
+    category: '멀티팩터',
+    rebalance: '분기 리밸런싱',
+    universeSize: 1500,
+    periodLabel: '2012–2025 (13년)',
+    updatedAt: '2025-12-28',
+    cagr: 17.9,
+    benchmarkCagr: 5.5,
+    sharpe: 1.42,
+    sortino: 2.08,
+    calmar: 1.24,
+    mdd: -14.4,
+    benchmarkMdd: -35.6,
+    volatility: 12.2,
+    winRate: 67.4,
+    alpha: 11.5,
+    beta: 0.58,
+    profitFactor: 2.26,
+    turnoverAnnual: 128,
+    finalValue10M: 84980000,
+    benchmarkFinalValue10M: 20050000,
+    downloads: 1624,
+    tags: ['레짐전환', '올웨더', '위험균형'],
+    easySummary: {
+      headline: '금리·환율·변동성 국면에 따라 밸류·퀄리티·모멘텀 비중을 자동 조절하는 균형 전략입니다.',
+      description:
+        'VKOSPI 변동성 지수와 장단기 금리차 신호를 바탕으로 확장기에는 모멘텀·소형주 비중을 높이고, 수축·변동성 확대기에는 퀄리티·저변동성 비중을 자동으로 확대합니다.',
+      strengths: [
+        '샤프 지수 1.42와 최대 낙폭 -14.4%의 균형 잡힌 위험 대비 수익',
+        '단일 팩터 붕괴 구간에서 자연스러운 비중 분산 효과 확인',
+      ],
+      cautions: [
+        '매크로 국면 전환 직후 1분기 내외로 후행 신호가 발생할 수 있음',
+      ],
+      bestFor: '자산 배분 모델링, 기관 리서치 벤치마크, AI/LLM 시황 리포트 생성 파이프라인',
+    },
+    equityCurve: buildCurve(17.9, 5.5, 0.66, 11),
+    monthlyHeatmap: buildHeatmap(11, 1.41, 3.0),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.45, outSampleSharpe: 1.36 },
+      { period: '2018–2019', inSampleSharpe: 1.39, outSampleSharpe: 1.31 },
+      { period: '2020–2021', inSampleSharpe: 1.56, outSampleSharpe: 1.47 },
+      { period: '2022–2023', inSampleSharpe: 1.41, outSampleSharpe: 1.38 },
+      { period: '2024–2025', inSampleSharpe: 1.48, outSampleSharpe: 1.42 },
+    ],
+    monteCarlo: { p5: 9.8, p25: 14.3, p50: 17.8, p75: 21.4, p95: 25.9, probLoss: 1.6 },
+    trades: [
+      { id: 'T-7201', date: '2025-12-19', ticker: '035420', name: 'NAVER', side: '매수', price: 204000, weight: '3.5%', returnPct: null, note: '퀄리티 레짐 비중 확대' },
+      { id: 'T-7202', date: '2025-12-19', ticker: '068270', name: '셀트리온', side: '매도', price: 186500, weight: '3.5%', returnPct: 12.7, note: '위험 균형 비중 조정' },
+    ],
+  },
+  {
+    id: 'kd-rd-quality',
+    code: 'NS-KD-1356',
+    name: '코스닥 R&D 집약도·이익성장 퀄리티',
+    englishName: 'KOSDAQ R&D Intensity Profit Growth',
+    market: 'KOSDAQ',
+    benchmarkName: 'KOSDAQ 지수',
+    category: '퀄리티',
+    rebalance: '분기 리밸런싱',
+    universeSize: 380,
+    periodLabel: '2014–2025 (11년)',
+    updatedAt: '2025-12-26',
+    cagr: 22.4,
+    benchmarkCagr: 4.3,
+    sharpe: 1.26,
+    sortino: 1.81,
+    calmar: 0.94,
+    mdd: -23.8,
+    benchmarkMdd: -42.8,
+    volatility: 18.4,
+    winRate: 59.1,
+    alpha: 16.5,
+    beta: 0.85,
+    profitFactor: 2.01,
+    turnoverAnnual: 158,
+    finalValue10M: 92410000,
+    benchmarkFinalValue10M: 15910000,
+    downloads: 1084,
+    tags: ['R&D투자', '기술성장', '코스닥퀄리티'],
+    easySummary: {
+      headline: '매출 대비 연구개발(R&D) 투자가 높으면서 실제 영업이익 성장으로 이어지는 기술 기업에 투자합니다.',
+      description:
+        '적자 테마 바이오·소프트웨어 기업을 제외하고, 2년 연속 영업이익이 플러스이며 R&D 비중이 상위 25%인 코스닥 20종목을 분기마다 교체합니다.',
+      strengths: [
+        '단순 성장주와 달리 이익 창출이 검증된 기술 경쟁력 기업만 편입',
+        '반도체 소부장·의료기기 등 한국 수출 주도 섹터와 높은 상관성',
+      ],
+      cautions: [
+        '고밸류에이션 구간에서 금리 상승 충격 시 단기 낙폭이 커질 수 있음',
+      ],
+      bestFor: '국내 소부장·테크 성장 팩터의 장기 실증 데이터를 찾는 리서처',
+    },
+    equityCurve: buildCurve(22.4, 4.3, 1.15, 12),
+    monthlyHeatmap: buildHeatmap(12, 1.79, 5.1),
+    walkForward: [
+      { period: '2016–2017', inSampleSharpe: 1.31, outSampleSharpe: 1.19 },
+      { period: '2018–2019', inSampleSharpe: 1.14, outSampleSharpe: 1.03 },
+      { period: '2020–2021', inSampleSharpe: 1.54, outSampleSharpe: 1.44 },
+      { period: '2022–2023', inSampleSharpe: 1.21, outSampleSharpe: 1.15 },
+      { period: '2024–2025', inSampleSharpe: 1.32, outSampleSharpe: 1.26 },
+    ],
+    monteCarlo: { p5: 8.4, p25: 15.8, p50: 22.1, p75: 28.4, p95: 35.2, probLoss: 5.1 },
+    trades: [
+      { id: 'T-8101', date: '2025-11-28', ticker: '042700', name: '한미반도체', side: '매도', price: 94800, weight: '5.0%', returnPct: 26.2, note: '분기 목표 비중 초과' },
+      { id: 'T-8102', date: '2025-11-28', ticker: '403870', name: 'HPSP', side: '매수', price: 36400, weight: '5.0%', returnPct: null, note: 'R&D 집약도 상위 3%' },
+    ],
+  },
 ];
 
 export const CATALOG_FILTERS = ['전체', 'KOSPI', 'KOSDAQ', '밸류', '모멘텀', '퀄리티', '멀티팩터'] as const;
 export type CatalogFilter = (typeof CATALOG_FILTERS)[number];
+
+export const REBALANCE_OPTIONS = ['전체', '월간 리밸런싱', '분기 리밸런싱', '반기 리밸런싱'] as const;
+export type RebalanceOption = (typeof REBALANCE_OPTIONS)[number];
 
 export function formatKRWCompact(amount: number): string {
   const man = Math.round(amount / 10000);
@@ -601,4 +949,70 @@ export function buildExportSnippet(strategy: QuantStrategy, format: 'CSV' | 'JSO
     `# drawdown_pct   : float32  (Peak-to-Trough 낙폭 %)`,
     `# rebalance_flag : bool     (${strategy.rebalance})`,
   ].join('\n');
+}
+
+export function downloadStrategyDataset(
+  strategy: QuantStrategy,
+  format: 'CSV' | 'JSON' | 'Excel' | 'Parquet'
+): string {
+  const snippet = buildExportSnippet(strategy, format);
+  let content = snippet;
+  let mime = 'text/plain;charset=utf-8';
+  let filename = `${strategy.code.toLowerCase()}_${format.toLowerCase()}.txt`;
+
+  if (format === 'CSV' || format === 'Excel') {
+    const bom = '\uFEFF';
+    const header = 'date,strategy_code,portfolio_nav,benchmark_nav,drawdown_pct';
+    const rows = strategy.equityCurve
+      .map(
+        (pt) =>
+          `${pt.date},${strategy.code},${pt.strategy.toFixed(2)},${pt.benchmark.toFixed(2)},${pt.drawdown.toFixed(2)}`
+      )
+      .join('\n');
+    content = `${bom}${header}\n${rows}\n`;
+    mime = 'text/csv;charset=utf-8';
+    filename =
+      format === 'Excel'
+        ? `${strategy.code.toLowerCase()}_excel_ready.csv`
+        : `${strategy.code.toLowerCase()}.csv`;
+  } else if (format === 'JSON') {
+    content = JSON.stringify(
+      {
+        dataset_id: strategy.code,
+        name: strategy.name,
+        market: strategy.market,
+        period: strategy.periodLabel,
+        metrics: {
+          cagr: strategy.cagr,
+          sharpe: strategy.sharpe,
+          sortino: strategy.sortino,
+          calmar: strategy.calmar,
+          mdd: strategy.mdd,
+          winRate: strategy.winRate,
+        },
+        equity_curve: strategy.equityCurve,
+        trades: strategy.trades,
+      },
+      null,
+      2
+    );
+    mime = 'application/json;charset=utf-8';
+    filename = `${strategy.code.toLowerCase()}.json`;
+  } else {
+    filename = `${strategy.code.toLowerCase()}_parquet_loader.py`;
+  }
+
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  return format === 'Parquet'
+    ? `${strategy.code} Parquet 로더 스크립트 및 스키마를 내려받았습니다.`
+    : `${strategy.code} 샘플 ${format} 파일을 내려받았습니다.`;
 }

@@ -4,6 +4,7 @@ import { STRATEGIES, type QuantStrategy } from '../data/strategies';
 
 interface RequestStrategyModalProps {
   open: boolean;
+  initialQuery?: string;
   onClose: () => void;
   onSelectExisting: (strategy: QuantStrategy) => void;
   onNotify: (message: string) => void;
@@ -19,6 +20,7 @@ const EXAMPLE_PROMPTS = [
 
 export function RequestStrategyModal({
   open,
+  initialQuery,
   onClose,
   onSelectExisting,
   onNotify,
@@ -42,13 +44,15 @@ export function RequestStrategyModal({
   }, [open, onClose]);
 
   useEffect(() => {
-    if (!open) {
+    if (open) {
+      if (initialQuery) setTitle(initialQuery);
+    } else {
       setPhase('form');
       setProgressStage(0);
       setError('');
       setMatchedStrategy(null);
     }
-  }, [open]);
+  }, [open, initialQuery]);
 
   if (!open) return null;
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
-import { buildExportSnippet, type QuantStrategy } from '../data/strategies';
+import { buildExportSnippet, downloadStrategyDataset, type QuantStrategy } from '../data/strategies';
 
 type ExportFormat = 'CSV' | 'JSON' | 'Excel' | 'Parquet';
 
@@ -11,35 +11,27 @@ interface ExportSectionProps {
 
 const FORMAT_META: Record<
   ExportFormat,
-  { label: string; subtitle: string; useCase: string; ext: string; mime: string }
+  { label: string; subtitle: string; useCase: string }
 > = {
   CSV: {
     label: 'CSV',
     subtitle: 'UTF-8 범용 시계열·체결 테이블',
     useCase: '리서치 노트, 구글 시트, 간단한 통계 분석',
-    ext: 'csv',
-    mime: 'text/csv;charset=utf-8',
   },
   JSON: {
     label: 'JSON',
     subtitle: '구조화된 요약 지표 및 메타 스키마',
     useCase: 'AI·LLM RAG 파이프라인, 웹 서비스·봇 연동',
-    ext: 'json',
-    mime: 'application/json;charset=utf-8',
   },
   Excel: {
     label: 'Excel',
     subtitle: '4개 시트 리포트 구조 (요약·히트맵·추이·체결)',
     useCase: '사내 보고서, 콘텐츠 제작, 투자위원회 공유',
-    ext: 'csv',
-    mime: 'text/csv;charset=utf-8',
   },
   Parquet: {
     label: 'Parquet',
     subtitle: 'Columnar 압축 포맷 (Snappy · PyArrow/DuckDB)',
     useCase: '대규모 멀티전략 연구, 기관 시스템 파이프라인',
-    ext: 'py',
-    mime: 'text/plain;charset=utf-8',
   },
 };
 
@@ -81,62 +73,8 @@ export function ExportSection({ strategy, onNotify }: ExportSectionProps) {
   };
 
   const handleDownload = () => {
-    let content = snippet;
-    let filename = `${strategy.code.toLowerCase()}_${format.toLowerCase()}.${meta.ext}`;
-
-    if (format === 'CSV' || format === 'Excel') {
-      const bom = '\uFEFF';
-      const header = 'date,strategy_code,portfolio_nav,benchmark_nav,drawdown_pct';
-      const rows = strategy.equityCurve
-        .map(
-          (pt) =>
-            `${pt.date},${strategy.code},${pt.strategy.toFixed(2)},${pt.benchmark.toFixed(2)},${pt.drawdown.toFixed(2)}`
-        )
-        .join('\n');
-      content = `${bom}${header}\n${rows}\n`;
-      if (format === 'Excel') {
-        filename = `${strategy.code.toLowerCase()}_excel_ready.csv`;
-      }
-    } else if (format === 'JSON') {
-      content = JSON.stringify(
-        {
-          dataset_id: strategy.code,
-          name: strategy.name,
-          market: strategy.market,
-          period: strategy.periodLabel,
-          metrics: {
-            cagr: strategy.cagr,
-            sharpe: strategy.sharpe,
-            sortino: strategy.sortino,
-            calmar: strategy.calmar,
-            mdd: strategy.mdd,
-            winRate: strategy.winRate,
-          },
-          equity_curve: strategy.equityCurve,
-          trades: strategy.trades,
-        },
-        null,
-        2
-      );
-    } else {
-      filename = `${strategy.code.toLowerCase()}_parquet_loader.py`;
-    }
-
-    const blob = new Blob([content], { type: meta.mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-
-    onNotify(
-      format === 'Parquet'
-        ? `${strategy.code} Parquet 로더 스크립트 및 스키마를 내려받았습니다.`
-        : `${strategy.code} 샘플 ${format} 파일을 내려받았습니다.`
-    );
+    const msg = downloadStrategyDataset(strategy, format);
+    onNotify(msg);
   };
 
   return (
